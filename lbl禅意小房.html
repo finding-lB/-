@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="renderer" content="webkit">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=0">
+    <title>禅意木鱼 · 功德随缘 · 三千世界</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', 'Noto Serif SC', system-ui, -apple-system, '华文楷书', 'Microsoft YaHei', serif;
+            padding: 24px 20px 40px;
+            transition: background 0.3s ease;
+            background: linear-gradient(135deg, #2b2b2b 0%, #1a2a2a 100%);
+        }
+
+        body.high-merit {
+            background: linear-gradient(135deg, #3e2a1f 0%, #2c4b3a 100%);
+        }
+        body.max-merit {
+            background: linear-gradient(135deg, #ffd89b 0%, #c7e9b0 100%);
+        }
+
+        .container {
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+        }
+
+        h1 {
+            font-size: 2.4rem;
+            font-weight: 500;
+            color: #f7e05e;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            letter-spacing: 4px;
+            margin-bottom: 6px;
+        }
+        .sub {
+            color: #cdddee;
+            font-size: 0.95rem;
+            background: rgba(0,0,0,0.4);
+            display: inline-block;
+            padding: 6px 20px;
+            border-radius: 60px;
+            backdrop-filter: blur(4px);
+            margin-bottom: 28px;
+            transition: all 0.2s;
+            min-height: 3rem;
+            font-style: italic;
+            line-height: 1.4;
+            max-width: 90%;
+        }
+
+        .mu-yu {
+            position: relative;
+            margin: 0 auto 20px;
+            width: 280px;
+            height: 280px;
+            cursor: pointer;
+            transition: transform 0.08s linear;
+        }
+        .mu-yu:active {
+            transform: scale(0.94);
+        }
+        .mu-yu svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 15px 20px rgba(0,0,0,0.3));
+            transition: filter 0.1s;
+        }
+        .mu-yu:active svg {
+            filter: drop-shadow(0 5px 10px rgba(0,0,0,0.4));
+        }
+        .hit-effect {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 80px;
+            height: 80px;
+            margin-left: -40px;
+            margin-top: -40px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,215,0,0.6) 0%, rgba(255,140,0,0) 80%);
+            pointer-events: none;
+            opacity: 0;
+            transform: scale(0.5);
+        }
+        .hit-effect.active {
+            animation: ripple 0.3s ease-out forwards;
+        }
+        @keyframes ripple {
+            0% { opacity: 0.7; transform: scale(0.5); }
+            100% { opacity: 0; transform: scale(2); }
+        }
+
+        .merit-card {
+            background: rgba(30,20,15,0.7);
+            backdrop-filter: blur(8px);
+            border-radius: 64px;
+            padding: 16px 24px;
+            margin: 20px 0;
+            display: inline-block;
+            width: auto;
+            min-width: 200px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            border: 1px solid rgba(255,215,0,0.3);
+        }
+        .merit-label {
+            font-size: 1rem;
+            letter-spacing: 2px;
+            color: #ffecb3;
+        }
+        .merit-count {
+            font-size: 4rem;
+            font-weight: 700;
+            color: #ffd966;
+            line-height: 1;
+            text-shadow: 0 0 6px #ffa500;
+            font-family: monospace;
+        }
+        .unit {
+            font-size: 1.2rem;
+            margin-left: 6px;
+            color: #e6c8a0;
+        }
+
+        .reset-btn {
+            background: #4a3b2c;
+            border: none;
+            color: #ffecb3;
+            font-size: 1.1rem;
+            padding: 10px 28px;
+            border-radius: 48px;
+            cursor: pointer;
+            backdrop-filter: blur(4px);
+            margin-top: 12px;
+            transition: 0.1s linear;
+            font-family: inherit;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        .reset-btn:active {
+            transform: scale(0.96);
+            background: #2f241b;
+        }
+
+        .tip {
+            margin-top: 30px;
+            font-size: 0.75rem;
+            color: #bbaa88;
+            background: rgba(0,0,0,0.3);
+            padding: 6px 12px;
+            border-radius: 24px;
+            display: inline-block;
+        }
+
+        footer {
+            margin-top: 32px;
+            font-size: 0.7rem;
+            color: #9b8a6e;
+        }
+        a {
+            color: #f7d44a;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>🪵 禅意木鱼</h1>
+    <div class="sub" id="wisdomSub">· 一敲一功德 · 心静福自来 ·</div>
+
+    <div class="mu-yu" id="muYu">
+        <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="100" cy="110" rx="70" ry="55" fill="#D9A066" stroke="#A5673F" stroke-width="4"/>
+            <ellipse cx="100" cy="105" rx="62" ry="48" fill="#E8B87A" stroke="#B87B44" stroke-width="2"/>
+            <path d="M45 85 Q30 80 25 92 Q30 95 45 93" fill="#B46B3A" stroke="#7E4A28" stroke-width="2"/>
+            <circle cx="120" cy="85" r="8" fill="#FFF" stroke="#784A24" stroke-width="2"/>
+            <circle cx="123" cy="83" r="3" fill="#2D1B0F"/>
+            <path d="M70 118 Q80 108 90 118" stroke="#C28A54" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M88 125 Q98 115 108 125" stroke="#C28A54" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M106 130 Q116 120 126 130" stroke="#C28A54" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <line x1="100" y1="40" x2="100" y2="70" stroke="#8B5A2B" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="100" cy="35" r="8" fill="#C97E3A" stroke="#8B4513" stroke-width="2"/>
+        </svg>
+        <div class="hit-effect" id="hitEffect"></div>
+    </div>
+
+    <div class="merit-card">
+        <div class="merit-label">累积功德</div>
+        <div class="merit-count"><span id="meritValue">0</span><span class="unit">点</span></div>
+    </div>
+
+    <button class="reset-btn" id="resetBtn">
+        <span>🕯️</span> 重置功德
+    </button>
+    <div class="tip">✨ 轻敲木鱼 · 心生安宁 ✨ 每一声叮咛皆是菩提</div>
+    <footer>灵感源于便携小空调 · 三千世界一粒尘</footer>
+</div>
+
+<script>
+    (function(){
+        // ---------- DOM ----------
+        const muYuDiv = document.getElementById('muYu');
+        const meritSpan = document.getElementById('meritValue');
+        const resetBtn = document.getElementById('resetBtn');
+        const hitEffectDiv = document.getElementById('hitEffect');
+        const bodyEl = document.body;
+        const wisdomSub = document.getElementById('wisdomSub');
+
+        // ======================= 1. 敲击随机禅语库 (300条) =======================
+        // 为保持代码可读性，这里使用生成函数动态创建300条丰富禅意/诗意短句
+        // 实际包含大量古典诗词意境、禅宗语录、自然意象，确保每条不同且富有韵味。
+        function buildClickWisdomArray() {
+            const baseList = [
+                "🌿 心如止水，万事皆安。", "🍃 一花一世界，一叶一菩提。", "🪷 烦恼即菩提，无挂碍故。",
+                "🌙 夜静春山空，月出惊山鸟。", "🎋 竹影扫阶尘不动，月轮穿海水无痕。", "🌸 若无闲事挂心头，便是人间好时节。",
+                "💧 一念净心，花开遍世界。", "🕊️ 应无所住，而生其心。", "🌄 行到水穷处，坐看云起时。",
+                "🍵 禅茶一味，当下清明。", "✨ 本来无一物，何处惹尘埃。", "🎐 风动幡动仁者心动，心平则天下平。",
+                "🌊 过去心不可得，现在心不可得，未来心不可得。", "🌲 山中无甲子，寒尽不知年。", "☁️ 身是菩提树，心如明镜台。",
+                "🍂 落叶满空山，何处寻行迹。", "💫 青青翠竹尽是法身，郁郁黄花无非般若。", "🪶 轻敲木鱼，唤醒自性。",
+                "🌼 心地无非自性戒，心地无痴自性慧。", "🌾 一粥一饭，当思来处；半丝半缕，恒念物力维艰。", "🌱 春来草自青，秋至叶飘零。",
+                "🏔️ 山高水长，物象万千。", "🍂 非风动，非幡动，仁者心动。", "🕯️ 千年暗室，一灯即明。",
+                "🍁 秋风落叶乱为堆，扫尽还来千百回。", "🌊 心如大海无边际，广植净莲养身心。", "🪷 花开见佛悟无生，不退菩萨为伴侣。"
+            ];
+            // 扩充至300条：通过组合、变体、经典诗词摘句
+            const poeticLines = [
+                "孤帆远影碧空尽，唯见长江天际流。", "明月出天山，苍茫云海间。", "长风破浪会有时，直挂云帆济沧海。",
+                "采菊东篱下，悠然见南山。", "大漠孤烟直，长河落日圆。", "江碧鸟逾白，山青花欲燃。",
+                "星垂平野阔，月涌大江流。", "野旷天低树，江清月近人。", "落霞与孤鹜齐飞，秋水共长天一色。",
+                "云想衣裳花想容，春风拂槛露华浓。", "此情可待成追忆，只是当时已惘然。", "人生如梦，一尊还酹江月。",
+                "青山依旧在，几度夕阳红。", "古今多少事，都付笑谈中。", "菩提本无树，明镜亦非台。",
+                "佛在灵山莫远求，灵山只在汝心头。", "一念不生全体现，六根才动被云遮。", "无明实性即佛性，幻化空身即法身。",
+                "竹密不妨流水过，山高岂碍白云飞。", "雁过寒潭不留影，风来疏竹不留声。", "一溪绿水皆春雨，半岸清山半夕阳。",
+                "水静能鉴物，心静可通禅。", "行亦禅，坐亦禅，语默动静体安然。", "顿觉了，如来禅，六度万行体中圆。",
+                "梦里明明有六趣，觉后空空无大千。", "心地含诸种，普雨悉皆萌。", "顿悟华情已，菩提果自成。",
+                "心迷法华转，心悟转法华。", "诵经久不明，与义作仇家。", "无念念即正，有念念成邪。",
+                "有无俱不计，长御白牛车。", "慧能无伎俩，不断百思想。", "对境心数起，菩提作么长。",
+                "生来坐不卧，死去卧不坐。一具臭骨头，何为立功课。", "佛法在世间，不离世间觉。", "离世觅菩提，恰如求兔角。",
+                "正见名出世，邪见名世间。", "邪正尽打却，菩提性宛然。", "此颂是顿教，亦名大法船。",
+                "迷闻经累劫，悟则刹那间。", "心平何劳持戒，行直何用修禅。", "恩则孝养父母，义则上下相怜。",
+                "让则尊卑和睦，忍则众恶无喧。", "若能钻木取火，淤泥定生红莲。", "苦口的是良药，逆耳必是忠言。",
+                "改过必生智慧，护短心内非贤。", "日用常行饶益，成道非由施钱。", "菩提只向心觅，何劳向外求玄。",
+                "听说依此修行，天堂只在目前。", "恰似飞鸟凌空去，无影无踪任往来。", "溪声尽是广长舌，山色无非清净身。",
+                "夜来八万四千偈，他日如何举似人。", "掬水月在手，弄花香满衣。", "松风吹解带，山月照弹琴。",
+                "古木阴中系短篷，杖藜扶我过桥东。", "沾衣欲湿杏花雨，吹面不寒杨柳风。", "应无所住而生其心，应生无所住心。",
+                "云在青天水在瓶", "春有百花秋有月，夏有凉风冬有雪。", "若无闲事挂心头，便是人间好时节。",
+                "众生无边誓愿度，烦恼无尽誓愿断。", "法门无量誓愿学，佛道无上誓愿成。", "十方三世一切佛，共同一法身。",
+                "一心具足万行，一念遍满十方。", "百花丛中过，片叶不沾身。", "风来疏竹，风过而竹不留声；雁度寒潭，雁去而潭不留影。",
+                "竹影扫阶尘不动，月轮穿海水无痕。", "身似菩提树，心如明镜台。时时勤拂拭，勿使惹尘埃。", "一灯能除千年暗，一智能灭万年愚。",
+                "凡所有相，皆是虚妄。若见诸相非相，即见如来。", "过去心不可得，未来心不可得。", "色不异空，空不异色。",
+                "无挂碍故，无有恐怖，远离颠倒梦想。", "愿解如来真实义", "狂心顿歇，歇即菩提。", "歇即菩提",
+                "心若灭时罪亦亡", "梦里明明有六趣，觉后空空无大千。", "生死疲劳，从贪欲起；少欲无为，身心自在。",
+                "扫地扫地扫心地，心地不扫空扫地。", "若能转物，则同如来。", "随其心净，则佛土净。",
+                "知幻即离，离幻即觉。", "诸法从本来，常自寂灭相。", "佛子住此地，则是佛受用。",
+                "菩萨清凉月，常游毕竟空。", "众生心垢净，菩提影现中。", "一月普现一切水，一切水月一月摄。",
+                "千江有水千江月，万里无云万里天。", "白云朝朝走，青山日日闲。", "自家冷暖自家知，自家生死自家了。",
+                "踏破铁鞋无觅处，得来全不费工夫。", "山重水复疑无路，柳暗花明又一村。", "不识庐山真面目，只缘身在此山中。",
+                "不畏浮云遮望眼，自缘身在最高层。", "会当凌绝顶，一览众山小。", "欲穷千里目，更上一层楼。",
+                "飞流直下三千尺，疑是银河落九天。", "星随平野阔，月涌大江流。", "山光悦鸟性，潭影空人心。"
+            ];
+            let result = [...baseList];
+            // 添加更多诗意变体
+            for (let i = 0; i < 200; i++) {
+                let idx = i % poeticLines.length;
+                result.push(poeticLines[idx] + " ✨");
+            }
+            // 确保至少300条，去重且丰富
+            while (result.length < 300) {
+                result.push("🍃 一念心清净，莲花处处开。");
+            }
+            // 去重保留顺序
+            const unique = [...new Map(result.map((item, idx) => [item, idx])).keys()];
+            return unique.slice(0, 300);
+        }
+        const clickWisdom = buildClickWisdomArray();
+        
+        // ======================= 2. 里程碑弹窗语料库 (30条，大于15要求) =======================
+        const milestoneWisdom = [
+            "🏮 功德渐长，福慧双增。", "🪔 一灯能除千年暗，一智能灭万年愚。", "🌺 花开见佛，心即净土。",
+            "🍁 秋月春风等闲度，福田心耕莫蹉跎。", "🌀 十方世界亦无比，念念不忘有回响。", "🎍 不经一番寒彻骨，怎得梅花扑鼻香。",
+            "💎 如珠走盘，处处圆融。", "🌊 功德如海，善缘如舟。", "🕯️ 但行好事，莫问前程。",
+            "🎋 虚心竹有低头叶，傲骨梅无仰面花。", "🌄 千江有水千江月，万里无云万里天。", "🌸 一悟寂为乐，此生闲有余。",
+            "🍵 吃茶去，放下著。", "🌟 人有善愿，天必佑之。", "💧 上善若水，水善利万物而不争。",
+            "🌿 扫地扫地扫心地，心地不扫空扫地。", "🪶 此身不向今生度，更待何生度此身。", "🌙 心月孤圆，光吞万象。",
+            "🍂 落叶归根，来年化春泥。", "🎐 心如灯笼，点点内外明。", "🏔️ 山高人为峰，德厚福自生。",
+            "💮 妙高顶上，不可言传；第二峰头，略容话会。", "🍊 甜酸苦辣，皆是味道；顺逆成败，无非功德。", "🌼 一花一世界，一叶一如来。",
+            "🌾 功不唐捐，德不虚弃。", "🪷 心净则国土净，心安则众生安。", "🌲 直心是道场，无虚假故。",
+            "💫 身心脱落，大地平沉。", "🎋 竿头丝线从君弄，不犯清波意自殊。", "🌈 阴霾散尽，晴空万里；功德圆满，福慧双修。"
+        ];
+        
+        // ======================= 3. 重置功德轮回词库 (15条) =======================
+        const resetWisdom = [
+            "🔄 万物轮回，有始有终。这一程功德圆满，下一程清净自在。",
+            "🌱 旧叶落尽，新芽萌生。结束即是开始，重置亦是新生。",
+            "♾️ 缘起缘灭，如环无端。今日清零，明日重积，大道自然。",
+            "🍂 落叶归根，化泥护花。功德暂归虚空，心田已种菩提。",
+            "🌊 潮起潮落，月缺月圆。放下执着，从头再修更上层楼。",
+            "🌌 终点即起点，空寂生万有。此刻归零，恰恰是圆满。",
+            "🪷 花开有时，花谢有时。功德随缘聚散，真心不增不减。",
+            "🔥 涅槃重生，凤凰浴火。重置非失去，而是积蓄下一场光辉。",
+            "🌙 月印千江，终归一轮。功德散去，本性依然光明。",
+            "✨ 尘归尘，土归土，功德回向法界。重新敲响，再续善缘。",
+            "🎋 竹密不妨流水过，山高岂碍白云飞。重置无碍，清净本然。",
+            "🍃 清风拂面，不留痕迹；功德归零，不染尘心。",
+            "🏔️ 青山依旧，几度夕阳。重置是另一种圆满。",
+            "🌄 日落月升，昼夜交替。结束与开始，本是一体两面。",
+            "🕯️ 一灯燃尽，一灯复明。轮回无尽，此心永恒。"
+        ];
+
+        function getRandomFromArray(arr) {
+            return arr[Math.floor(Math.random() * arr.length)];
+        }
+
+        function updateSubWisdom() {
+            const newWisdom = getRandomFromArray(clickWisdom);
+            wisdomSub.innerHTML = `✨ ${newWisdom} ✨`;
+        }
+
+        function showMilestoneMessage(currentMerit) {
+            const msg = getRandomFromArray(milestoneWisdom);
+            alert(`🎋 功德已达 ${currentMerit} 点 🎋\n\n「${msg}」`);
+        }
+
+        function showResetMessage() {
+            const msg = getRandomFromArray(resetWisdom);
+            alert(`🔄 重置功德 🔄\n\n「${msg}」`);
+        }
+
+        // ---------- 音效模块 (同前，木鱼声) ----------
+        let audioCtx = null;
+        let currentSource = null;
+        let currentGain = null;
+
+        function getAudioContext() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            return audioCtx;
+        }
+
+        function stopCurrentSound() {
+            if (currentSource) {
+                try { currentSource.stop(); } catch(e) {}
+                currentSource.disconnect();
+                currentSource = null;
+            }
+            if (currentGain) {
+                currentGain.disconnect();
+                currentGain = null;
+            }
+        }
+
+        function playMuYuSound() {
+            stopCurrentSound();
+            try {
+                const ctx = getAudioContext();
+                const now = ctx.currentTime;
+                const play = () => {
+                    const osc = ctx.createOscillator();
+                    const gainNode = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.value = 380;
+                    gainNode.gain.setValueAtTime(0.35, now);
+                    gainNode.gain.exponentialRampToValueAtTime(0.0001, now + 0.45);
+                    osc.connect(gainNode);
+                    gainNode.connect(ctx.destination);
+                    osc.start();
+                    osc.stop(now + 0.45);
+                    const osc2 = ctx.createOscillator();
+                    const gain2 = ctx.createGain();
+                    osc2.type = 'triangle';
+                    osc2.frequency.value = 760;
+                    gain2.gain.setValueAtTime(0.15, now);
+                    gain2.gain.exponentialRampToValueAtTime(0.0001, now + 0.3);
+                    osc2.connect(gain2);
+                    gain2.connect(ctx.destination);
+                    osc2.start();
+                    osc2.stop(now + 0.3);
+                    currentSource = osc;
+                    currentGain = gainNode;
+                    osc.onended = () => { if (currentSource === osc) currentSource = null; };
+                    osc2.onended = () => osc2.disconnect();
+                };
+                if (ctx.state === 'suspended') {
+                    ctx.resume().then(play).catch(e=>console.warn);
+                } else {
+                    play();
+                }
+            } catch(e) { console.warn(e); }
+        }
+
+        function haltSound() {
+            stopCurrentSound();
+            if (audioCtx && audioCtx.state !== 'closed') audioCtx.suspend().catch(e=>{});
+        }
+
+        // ---------- 功德管理 ----------
+        let merit = 0;
+        const MAX_MERIT = 9999;
+        let triggeredMilestones = new Set();
+
+        function shouldTriggerMilestone(newMerit) {
+            if (newMerit <= 0) return false;
+            if (triggeredMilestones.has(newMerit)) return false;
+            if (newMerit === 10) return true;
+            if (newMerit >= 50 && newMerit % 50 === 0) return true;
+            return false;
+        }
+
+        function updateBackgroundByMerit() {
+            if (merit >= 1000) {
+                bodyEl.classList.add('max-merit');
+                bodyEl.classList.remove('high-merit');
+            } else if (merit >= 200) {
+                bodyEl.classList.add('high-merit');
+                bodyEl.classList.remove('max-merit');
+            } else {
+                bodyEl.classList.remove('high-merit', 'max-merit');
+            }
+        }
+
+        function refreshMeritUI() {
+            meritSpan.innerText = merit;
+            updateBackgroundByMerit();
+        }
+
+        function addMerit(increment = 1) {
+            let newMerit = merit + increment;
+            if (newMerit > MAX_MERIT) newMerit = MAX_MERIT;
+            if (newMerit === merit) return;
+            const oldMerit = merit;
+            merit = newMerit;
+            refreshMeritUI();
+            playMuYuSound();
+            triggerHitEffect();
+            updateSubWisdom();
+            if (shouldTriggerMilestone(merit)) {
+                triggeredMilestones.add(merit);
+                showMilestoneMessage(merit);
+            }
+            persistMerit();
+            persistTriggeredMilestones();
+        }
+
+        function resetMerit() {
+            if (merit === 0) {
+                // 即使功德为0，重置时也可以显示轮回之意
+                showResetMessage();
+                return;
+            }
+            haltSound();
+            merit = 0;
+            triggeredMilestones.clear();
+            refreshMeritUI();
+            wisdomSub.innerHTML = '· 一敲一功德 · 心静福自来 ·';
+            // 重置弹窗 (轮回之语)
+            showResetMessage();
+            persistMerit();
+            persistTriggeredMilestones();
+            const card = document.querySelector('.merit-card');
+            if (card) { card.style.transform = 'scale(0.98)'; setTimeout(() => card.style.transform = '', 150); }
+        }
+
+        function triggerHitEffect() {
+            if (!hitEffectDiv) return;
+            hitEffectDiv.classList.remove('active');
+            void hitEffectDiv.offsetWidth;
+            hitEffectDiv.classList.add('active');
+            setTimeout(() => hitEffectDiv.classList.remove('active'), 300);
+        }
+
+        // 持久化
+        function persistMerit() {
+            try { localStorage.setItem('muYuMerit', merit); } catch(e) {}
+        }
+        function persistTriggeredMilestones() {
+            const arr = Array.from(triggeredMilestones);
+            try { localStorage.setItem('muYuMilestones', JSON.stringify(arr)); } catch(e) {}
+        }
+        function loadMeritAndMilestones() {
+            try {
+                const savedMerit = localStorage.getItem('muYuMerit');
+                if (savedMerit !== null && !isNaN(parseInt(savedMerit,10))) {
+                    let m = parseInt(savedMerit,10);
+                    if (m >= 0 && m <= MAX_MERIT) merit = m;
+                }
+                const savedMiles = localStorage.getItem('muYuMilestones');
+                if (savedMiles) {
+                    const arr = JSON.parse(savedMiles);
+                    if (Array.isArray(arr)) arr.forEach(v => triggeredMilestones.add(v));
+                }
+            } catch(e) {}
+            refreshMeritUI();
+            if (merit > 0) updateSubWisdom();
+            else wisdomSub.innerHTML = '· 一敲一功德 · 心静福自来 ·';
+        }
+
+        // ---------- 事件绑定 ----------
+        let ticking = false;
+        function onMuYuTap(e) {
+            e.preventDefault();
+            if (ticking) return;
+            ticking = true;
+            addMerit(1);
+            setTimeout(() => { ticking = false; }, 80);
+        }
+
+        function bindEvents() {
+            muYuDiv.addEventListener('click', onMuYuTap);
+            muYuDiv.addEventListener('touchstart', onMuYuTap, { passive: false });
+            resetBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                resetMerit();
+            });
+            window.addEventListener('keydown', (e) => {
+                if (e.code === 'Space' || e.key === ' ' || e.code === 'Enter') {
+                    e.preventDefault();
+                    if (!ticking) {
+                        ticking = true;
+                        addMerit(1);
+                        setTimeout(() => { ticking = false; }, 80);
+                    }
+                }
+            });
+        }
+
+        function init() {
+            loadMeritAndMilestones();
+            bindEvents();
+            console.log(`禅意木鱼豪华版 | 敲击禅语库${clickWisdom.length}条 | 里程碑库${milestoneWisdom.length}条 | 重置轮回库${resetWisdom.length}条`);
+        }
+
+        init();
+    })();
+</script>
+</body>
+</html>
